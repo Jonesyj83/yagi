@@ -31,8 +31,8 @@ Nothing to configure. The first open takes a few seconds while the lists downloa
 
 ## How the lists work
 
-`mirror/build_mirror.py` runs in GitHub Actions once a day and publishes to the `mirror`
-branch:
+`mirror/build_mirror.py` runs once a day (`mirror/publish.sh`, from a machine in Perth so
+the stream checks see an Australian connection) and publishes to the `mirror` branch:
 
 - `au-<city>.m3u8` + `au-<city>.xml.gz` - one free-to-air list per capital city (Adelaide,
   Brisbane, Canberra, Darwin, Hobart, Melbourne, Perth, Sydney), with the 7/9/10/SBS/ABC
@@ -53,7 +53,8 @@ RakutenTV projects. The streams belong to the broadcasters and those services; t
 points at them.
 
 In the app, Settings -> Channels picks the city and switches the packs on and off.
-`stats.json` on the `mirror` branch shows what the last build kept and what it dropped.
+`stats.json` on the `mirror` branch shows what the last build kept and what it dropped. The
+workflow in `.github/workflows/mirror.yml` can run the build by hand from GitHub too.
 
 ## Features
 

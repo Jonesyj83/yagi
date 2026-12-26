@@ -211,7 +211,17 @@ def parse_m3u(text: str):
         if line.startswith("#EXTINF"):
             body = line[len("#EXTINF"):]
             attrs = dict(ATTR_RE.findall(body))
-            name = body.split(",", 1)[1].strip() if "," in body else attrs.get("tvg-name", "")
+            # The name follows the first comma that is not inside a quoted attribute, so a
+            # group like "Food, Home & Culture" does not split the line in the wrong place.
+            quoted = False
+            cut = -1
+            for i, c in enumerate(body):
+                if c == '"':
+                    quoted = not quoted
+                elif c == "," and not quoted:
+                    cut = i
+                    break
+            name = body[cut + 1:].strip() if cut >= 0 else attrs.get("tvg-name", "")
             pending = {"attrs": attrs, "name": html.unescape(name), "extras": []}
             continue
         if line.startswith("#EXTVLCOPT"):

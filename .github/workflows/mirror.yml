@@ -1,13 +1,9 @@
 name: mirror lists
 
+# Daily builds run on the maintainer's machine in Perth (mirror/publish.sh), so the stream
+# checks see the same connection viewers use. This workflow is a manual rebuild for anyone else.
 on:
-  schedule:
-    - cron: "20 13 * * *"     # about 9pm Perth
   workflow_dispatch:
-  push:
-    paths:
-      - "mirror/**"
-      - ".github/workflows/mirror.yml"
 
 permissions:
   contents: write
