@@ -590,4 +590,13 @@
     <string name="rec_background_denied">Android tillod ikke optagelse i baggrunden. Tillad alarmer og påmindelser for FreeTV i systemindstillingerne.</string>
     <string name="group_recent_clear">Ryd senest sete</string>
     <string name="group_menu_choose">Vælg grupper, der skal skjules</string>
+    <string name="settings_section_channels">Channels</string>
+    <string name="settings_summary_channels">Region and optional streaming packs</string>
+    <string name="setting_region">Region</string>
+    <string name="setting_region_desc">Free-to-air channels for this city. Streaming channels are the same everywhere.</string>
+    <string name="setting_pack_pluto_us">Pluto TV (US)</string>
+    <string name="setting_pack_xumo_us">Xumo (US)</string>
+    <string name="setting_pack_tubi_us">Tubi (US)</string>
+    <string name="setting_pack_rakuten_uk">Rakuten TV (UK)</string>
+    <string name="setting_pack_pluto_uk">Pluto TV (UK)</string>
 </resources>

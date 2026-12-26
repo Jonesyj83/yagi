@@ -101,7 +101,7 @@ class PlaylistRepository(
     /** Makes the built-in lists re-import on the next start: an app update changed how they are grouped. */
     suspend fun markBuiltinStale() {
         db.playlists().getAll()
-            .filter { it.url in BuiltinSources.urls }
+            .filter { it.url in BuiltinSources.allUrls }
             .forEach { db.playlists().setRefreshResult(it.id, 0, null) }
     }
 

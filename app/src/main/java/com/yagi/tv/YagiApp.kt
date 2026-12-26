@@ -33,7 +33,9 @@ class YagiApp : Application() {
         val prefs = getSharedPreferences("yagi", MODE_PRIVATE)
         val version = com.yagi.tv.BuildConfig.VERSION_NAME
         container.appScope.launch {
-            com.yagi.tv.data.repository.BuiltinSources.ensureSeeded(container.playlists)
+            val region = container.settings.get().region
+            val packs = container.settings.get().packs
+            com.yagi.tv.data.repository.BuiltinSources.sync(container.playlists, region, packs)
             if (prefs.getString("imported_version", null) != version) {
                 container.playlists.markBuiltinStale()
                 prefs.edit().putString("imported_version", version).apply()

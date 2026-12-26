@@ -13,7 +13,8 @@ portals on top if you have one.
 
 ## What's in it
 
-- Free-to-air channels for Perth, with the normal channel numbers (7, 72, 74, 9, 10, 30 ...)
+- Free-to-air channels for your city (picked in Settings), with the normal channel numbers
+  (7, 72, 74, 9, 10, 30 ...)
 - 7plus, 9Now, 10 Play, SBS and ABC streaming channels, grouped by network
 - Plex free channels, grouped by category
 - One guide across all of them, plus favourites, search, recording, pause and rewind of live
@@ -30,19 +31,29 @@ Nothing to configure. The first open takes a few seconds while the lists downloa
 
 ## How the lists work
 
-`mirror/build_mirror.py` runs in GitHub Actions once a day and publishes two lists to the
-`mirror` branch:
+`mirror/build_mirror.py` runs in GitHub Actions once a day and publishes to the `mirror`
+branch:
 
-- `au.m3u8` + `au.xml.gz` - the Australian channels, grouped by network, with channel numbers
-- `plex.m3u` + `plex.xml.gz` - Plex's free channels, minus anything already in the first list
+- `au-<city>.m3u8` + `au-<city>.xml.gz` - one free-to-air list per capital city (Adelaide,
+  Brisbane, Canberra, Darwin, Hobart, Melbourne, Perth, Sydney), with the 7/9/10/SBS/ABC
+  streaming channels grouped by network and numbered
+- `plex.m3u` + `plex.xml.gz` - Plex's free channels
+- `pluto-us`, `xumo-us`, `tubi-us`, `rakuten-uk`, `pluto-uk` - optional streaming packs,
+  grouped by genre (News, Sports, Movies, Comedy, Drama & Action, Crime & Mystery,
+  Sci-Fi & Horror, Reality, Documentaries, Food & Home, Travel & Lifestyle, Kids & Family,
+  Music, Classic TV, Gaming, Other Languages)
 
-The lists are built from two public projects: [i.mjh.nz](https://i.mjh.nz) (Australian
-channels and guide) and [PlexTV](https://github.com/s-digweed/PlexTV) (Plex Australia
-playlist and guide). The streams belong to the broadcasters and Plex; this repo only points
-at them.
+Every stream is opened before it is published: dead ones are dropped, and anything
+rate-limited is retried instead of being written off. Channels already covered by an earlier
+list are dropped by name, so the same channel never appears twice.
 
-`stats.json` on the `mirror` branch shows what the last build produced and which Plex channels
-were dropped as duplicates.
+Built from public community lists: [i.mjh.nz](https://i.mjh.nz) (Australian channels and
+guide) and [s-digweed](https://github.com/s-digweed)'s PlexTV, AltPluto, Xumo, Tubi and
+RakutenTV projects. The streams belong to the broadcasters and those services; this repo only
+points at them.
+
+In the app, Settings -> Channels picks the city and switches the packs on and off.
+`stats.json` on the `mirror` branch shows what the last build kept and what it dropped.
 
 ## Features
 

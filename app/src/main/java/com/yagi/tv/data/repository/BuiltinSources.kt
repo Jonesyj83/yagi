@@ -4,13 +4,33 @@ import com.yagi.tv.data.db.PlaylistEntity
 import com.yagi.tv.data.db.PlaylistType
 
 /**
- * The channel lists the app ships with. Seeded once on first launch and then kept up to date by the
- * normal refresh, so opening the app is all it takes: no list to add, no account to sign in to.
+ * The channel lists the app ships with. Kept in step with the region and pack choices in
+ * Settings: the free-to-air list for the chosen city, Plex, and whichever streaming packs are
+ * switched on. Seeded on first launch and kept up to date by the normal refresh, so opening the
+ * app is all it takes: no list to add, no account to sign in to.
  */
 object BuiltinSources {
     /** The broadcasters' own apps ask for their streams with this agent; the CDNs refuse a plain one. */
     private const val MJH_UA =
         "otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56"
+
+    private const val MIRROR = "https://raw.githubusercontent.com/Jonesyj83/yagi/mirror"
+
+    /** Capital cities the mirror publishes free-to-air lists for. Perth is the default. */
+    val REGIONS: List<String> = listOf("Perth", "Melbourne", "Sydney", "Brisbane", "Adelaide", "Hobart", "Darwin", "Canberra")
+
+    const val DEFAULT_REGION = "Perth"
+
+    data class Pack(val id: String, val name: String)
+
+    /** Optional streaming packs, in the order Settings lists them. */
+    val PACKS: List<Pack> = listOf(
+        Pack("pluto-us", "Pluto TV (US)"),
+        Pack("xumo-us", "Xumo (US)"),
+        Pack("tubi-us", "Tubi (US)"),
+        Pack("rakuten-uk", "Rakuten TV (UK)"),
+        Pack("pluto-uk", "Pluto TV (UK)"),
+    )
 
     data class Source(
         val name: String,
@@ -20,30 +40,54 @@ object BuiltinSources {
         val sortOrder: Int = 0,
     )
 
-    private const val MIRROR = "https://raw.githubusercontent.com/Jonesyj83/yagi/mirror"
+    /** Every list this app can ever hold, so switching region or packs removes the old ones. */
+    val allUrls: Set<String> by lazy {
+        val urls = HashSet<String>()
+        urls += "$MIRROR/plex.m3u"
+        REGIONS.forEach { urls += "$MIRROR/au-${it.lowercase()}.m3u8" }
+        PACKS.forEach { urls += "$MIRROR/${it.id}.m3u" }
+        urls
+    }
 
-    val ALL: List<Source> = listOf(
-        Source(
-            name = "Free-to-air + 7/9/10/SBS/ABC",
-            url = "$MIRROR/au.m3u8",
-            epgUrl = "$MIRROR/au.xml.gz",
+    fun sourcesFor(region: String, packs: Set<String>): List<Source> {
+        val city = REGIONS.firstOrNull { it.equals(region, ignoreCase = true) } ?: DEFAULT_REGION
+        val slug = city.lowercase()
+        val list = ArrayList<Source>()
+        list += Source(
+            name = "Free-to-air ($city) + 7/9/10/SBS/ABC",
+            url = "$MIRROR/au-$slug.m3u8",
+            epgUrl = "$MIRROR/au-$slug.xml.gz",
             userAgent = MJH_UA,
             sortOrder = 0,
-        ),
-        Source(
+        )
+        list += Source(
             name = "Plex Free",
             url = "$MIRROR/plex.m3u",
             epgUrl = "$MIRROR/plex.xml.gz",
             sortOrder = 1,
-        ),
-    )
+        )
+        PACKS.forEachIndexed { index, pack ->
+            if (pack.id in packs) {
+                list += Source(
+                    name = pack.name,
+                    url = "$MIRROR/${pack.id}.m3u",
+                    epgUrl = "$MIRROR/${pack.id}.xml.gz",
+                    sortOrder = 2 + index,
+                )
+            }
+        }
+        return list
+    }
 
-    val urls: Set<String> = ALL.map { it.url }.toSet()
-
-    /** Adds any built-in list that is missing. Safe to call on every start. */
-    suspend fun ensureSeeded(playlists: PlaylistRepository) {
+    /** Brings the stored playlists in line with the chosen region and packs. Safe on every start. */
+    suspend fun sync(playlists: PlaylistRepository, region: String, packs: Set<String>) {
+        val wanted = sourcesFor(region, packs)
+        val wantedUrls = wanted.map { it.url }.toSet()
+        playlists.getPlaylists()
+            .filter { it.url in allUrls && it.url !in wantedUrls }
+            .forEach { playlists.delete(it.id) }
         val existing = playlists.getPlaylists().map { it.url }.toSet()
-        for (s in ALL) {
+        for (s in wanted) {
             if (s.url in existing) continue
             playlists.add(
                 PlaylistEntity(

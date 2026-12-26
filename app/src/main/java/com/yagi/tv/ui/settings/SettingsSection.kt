@@ -14,6 +14,7 @@ internal enum class SettingsSection(
         R.string.playlist_name_cleanup,
         R.string.setting_resume_last_channel,
         R.string.setting_multiview_warning),
+    CHANNELS(R.string.settings_section_channels, R.string.settings_summary_channels),
     PLAYLISTS(R.string.playlists_title, R.string.settings_summary_playlists),
     EPG(R.string.settings_section_epg, R.string.settings_summary_epg,
         R.string.guide_counts,

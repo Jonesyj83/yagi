@@ -350,10 +350,55 @@ class SettingsActivity : SectionActivity() {
 
     private fun openSection(to: Section) = onRailPick(to)
 
+    /** Region and optional streaming packs: changing either re-syncs the built-in lists. */
+    private fun channelRows(s: AppSettings): List<Row> {
+        val repo = appContainer.settings
+        val container = appContainer
+        val titles = mapOf(
+            "pluto-us" to R.string.setting_pack_pluto_us,
+            "xumo-us" to R.string.setting_pack_xumo_us,
+            "tubi-us" to R.string.setting_pack_tubi_us,
+            "rakuten-uk" to R.string.setting_pack_rakuten_uk,
+            "pluto-uk" to R.string.setting_pack_pluto_uk,
+        )
+        val rows = ArrayList<Row>()
+        rows += Row(R.string.setting_region, s.region) {
+            val options = com.yagi.tv.data.repository.BuiltinSources.REGIONS
+            val index = options.indexOf(s.region)
+            AlertDialog.Builder(this)
+                .setTitle(R.string.setting_region)
+                .setSingleChoiceItems(options.toTypedArray(), index) { dialog, which ->
+                    dialog.dismiss()
+                    if (which != index && which >= 0) lifecycleScope.launch {
+                        val region = options[which]
+                        repo.setRegion(region)
+                        com.yagi.tv.data.repository.BuiltinSources.sync(container.playlists, region, s.packs)
+                        container.backgroundRefresh.refreshStale()
+                    }
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
+        for (pack in com.yagi.tv.data.repository.BuiltinSources.PACKS) {
+            val title = titles[pack.id] ?: continue
+            val on = pack.id in s.packs
+            rows += Row(title, getString(if (on) R.string.on else R.string.off)) {
+                val next = if (on) s.packs - pack.id else s.packs + pack.id
+                lifecycleScope.launch {
+                    repo.setPacks(next)
+                    com.yagi.tv.data.repository.BuiltinSources.sync(container.playlists, s.region, next)
+                    container.backgroundRefresh.refreshStale()
+                }
+            }
+        }
+        return rows
+    }
+
     private fun rowsFor(section: SettingsSection, s: AppSettings): List<Row> {
         val rows = section.select(buildRows(s)) { it.id }
         return rows + when (section) {
             SettingsSection.GENERAL -> maintenance()
+            SettingsSection.CHANNELS -> channelRows(s)
             SettingsSection.PLAYLISTS -> listOf(Row(R.string.playlist_manage, getString(R.string.playlist_manage_summary)) { openSection(Section.PLAYLISTS) })
             SettingsSection.EPG -> listOf(Row(R.string.guide_sources, getString(R.string.guide_sources_summary)) { showGuides() }, Row(R.string.guide_clear_all, "") { clearEpg() })
             SettingsSection.BACKUP -> listOf(Row(R.string.backup_export, getString(R.string.backup_export_summary)) { requestBackupExport() }, Row(R.string.backup_import, getString(R.string.backup_import_summary)) { requestBackupImport() })

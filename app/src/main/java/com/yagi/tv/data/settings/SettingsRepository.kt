@@ -56,6 +56,10 @@ data class AppSettings(
     val timeshift: TimeshiftMode = TimeshiftMode.OFF,
     /** Upper limit for that buffer; it is also held to a share of free space. */
     val timeshiftBufferMb: Int = TimeshiftStorage.DEFAULT_SIZE_MB,
+    /** City whose free-to-air channels are loaded. */
+    val region: String = "Perth",
+    /** Streaming packs switched on in Settings. */
+    val packs: Set<String> = emptySet(),
 ) {
     val playerConfig get() = PlayerConfig(buffer, softwareDecoders, tunneling, audioPassthrough = audioPassthrough, preferSoftwareAudioDecoders = softwareAudioDecoders)
 }
@@ -91,6 +95,8 @@ class SettingsRepository(context: Context) {
         val resumeLastChannel = booleanPreferencesKey("resume_last_channel")
         val timeshift = stringPreferencesKey("timeshift")
         val timeshiftBufferMb = intPreferencesKey("timeshift_buffer_mb")
+        val region = stringPreferencesKey("region")
+        val packs = stringPreferencesKey("packs")
     }
 
     val settings: Flow<AppSettings> = store.data.map { p ->
@@ -121,6 +127,8 @@ class SettingsRepository(context: Context) {
             resumeLastChannel = p[Keys.resumeLastChannel] ?: d.resumeLastChannel,
             timeshift = p[Keys.timeshift]?.let { runCatching { TimeshiftMode.valueOf(it) }.getOrNull() } ?: d.timeshift,
             timeshiftBufferMb = p[Keys.timeshiftBufferMb]?.takeIf { it in TimeshiftStorage.SIZES_MB } ?: d.timeshiftBufferMb,
+            region = p[Keys.region] ?: d.region,
+            packs = p[Keys.packs]?.split(',')?.filter { it.isNotBlank() }?.toSet() ?: d.packs,
         )
     }
 
@@ -151,6 +159,8 @@ class SettingsRepository(context: Context) {
         p[Keys.resumeLastChannel] = s.resumeLastChannel
         p[Keys.timeshift] = s.timeshift.name
         p[Keys.timeshiftBufferMb] = s.timeshiftBufferMb
+        p[Keys.region] = s.region
+        p[Keys.packs] = s.packs.joinToString(",")
     }
 
     suspend fun setShowClock(v: Boolean) = store.edit { it[Keys.showClock] = v }
@@ -201,4 +211,6 @@ class SettingsRepository(context: Context) {
     suspend fun setResumeLastChannel(v: Boolean) = store.edit { it[Keys.resumeLastChannel] = v }
     suspend fun setTimeshift(v: TimeshiftMode) = store.edit { it[Keys.timeshift] = v.name }
     suspend fun setTimeshiftBufferMb(v: Int) = store.edit { it[Keys.timeshiftBufferMb] = v }
+    suspend fun setRegion(v: String) = store.edit { it[Keys.region] = v }
+    suspend fun setPacks(v: Set<String>) = store.edit { it[Keys.packs] = v.joinToString(",") }
 }
