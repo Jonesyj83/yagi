@@ -1,0 +1,45 @@
+name: mirror lists
+
+on:
+  schedule:
+    - cron: "20 13 * * *"     # about 9pm Perth
+  workflow_dispatch:
+  push:
+    paths:
+      - "mirror/**"
+      - ".github/workflows/mirror.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build lists
+        run: python3 mirror/build_mirror.py --out dist
+
+      - name: Publish to the mirror branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "yagi-mirror"
+          git config user.email "yagi-mirror@users.noreply.github.com"
+          git checkout --orphan mirror-next
+          git rm -rfq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name dist -exec rm -rf {} +
+          cp -r dist/. .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git commit -qm "lists $(date -u +%Y-%m-%d)"
+          git push --force origin mirror-next:mirror
