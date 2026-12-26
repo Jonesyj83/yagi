@@ -298,11 +298,13 @@ def stream_state(url: str, ua: str) -> str:
                 return "ok"
             if any(t in ct for t in ("mpegurl", "video/", "dash+xml")):
                 return "ok"
-            return "dead"
-    except urllib.error.HTTPError as e:
-        if e.code in (429, 500, 502, 503, 504):
             return "retry"
-        return "dead"
+    except urllib.error.HTTPError as e:
+        # Only a gone channel is dead. Forbidden/rate-limited is usually the runner's location
+        # (these lists are watched from Australia and the build runs in the US), so keep it.
+        if e.code in (404, 410):
+            return "dead"
+        return "retry"
     except Exception:
         return "retry"
 
