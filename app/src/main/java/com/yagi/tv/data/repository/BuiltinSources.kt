@@ -32,6 +32,20 @@ object BuiltinSources {
         Pack("pluto-uk", "Pluto TV (UK)"),
     )
 
+    /** City to start on when the user has not picked one: follow the TV's time zone. */
+    fun regionForTimeZone(zoneId: String): String = when (zoneId) {
+        "Australia/Perth" -> "Perth"
+        "Australia/Adelaide" -> "Adelaide"
+        "Australia/Darwin" -> "Darwin"
+        "Australia/Brisbane" -> "Brisbane"
+        "Australia/Hobart" -> "Hobart"
+        "Australia/Melbourne" -> "Melbourne"
+        "Australia/Sydney", "Australia/Canberra", "Australia/Lord_Howe" -> "Sydney"
+        "Australia/Eucla" -> "Perth"
+        "Australia/Broken_Hill" -> "Adelaide"
+        else -> DEFAULT_REGION
+    }
+
     data class Source(
         val name: String,
         val url: String,

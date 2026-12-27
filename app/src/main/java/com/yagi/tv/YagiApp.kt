@@ -33,8 +33,13 @@ class YagiApp : Application() {
         val prefs = getSharedPreferences("yagi", MODE_PRIVATE)
         val version = com.yagi.tv.BuildConfig.VERSION_NAME
         container.appScope.launch {
-            val region = container.settings.get().region
-            val packs = container.settings.get().packs
+            val current = container.settings.get()
+            val packs = current.packs
+            val region = if (current.regionChosen) current.region else {
+                val guessed = com.yagi.tv.data.repository.BuiltinSources.regionForTimeZone(java.util.TimeZone.getDefault().id)
+                if (guessed != current.region) runCatching { container.settings.setRegion(guessed) }
+                guessed
+            }
             com.yagi.tv.data.repository.BuiltinSources.sync(container.playlists, region, packs)
             if (prefs.getString("imported_version", null) != version) {
                 container.playlists.markBuiltinStale()

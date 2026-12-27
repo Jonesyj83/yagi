@@ -1,25 +1,59 @@
 # Yagi
 
-Free-to-air and free streaming TV in one place on Android TV. Open it and the channels are
-already there: 7, 9, 10, SBS, ABC, their streaming channels and Plex's free channels, in one
-list with one guide. No accounts, no logins, no ads, no subscriptions.
+Free-to-air and free streaming TV for Australia, in one guide on Android TV.
 
-The app is a plain player. The channel lists live in this repo, rebuilt every day from public
-sources, and the app pulls them in the background. You can still add your own playlists or
-portals on top if you have one.
+Open it and the channels are already there: 7, 9, 10, SBS and ABC for your city, the
+streaming channels from 7plus, 9Now, 10 Play, SBS and ABC, and Plex's free channels. One list,
+one guide. No accounts, no logins, no ads, no subscriptions.
+
+The app is a plain player. The channel lists live in this repo, rebuilt every day, and the app
+pulls them in the background. You can still add your own playlists or portals on top if you
+have one.
 
 **[Download the latest APK](https://github.com/Jonesyj83/yagi/releases/latest)**
 
+![Yagi home screen: groups, the preview window and the guide](docs/screenshots/home.png)
 
-## What's in it
+## What you get
 
-- Free-to-air channels for your city (picked in Settings), with the normal channel numbers
-  (7, 72, 74, 9, 10, 30 ...)
-- 7plus, 9Now, 10 Play, SBS and ABC streaming channels, grouped by network
-- Plex free channels, grouped by category
-- One guide across all of them, plus favourites, search, recording, pause and rewind of live
+- **Free-to-air for your city** - Perth is the default; Melbourne, Sydney, Brisbane, Adelaide,
+  Hobart, Darwin and Canberra are in Settings. Normal channel numbers are kept (7, 72, 74, 9,
+  10, 30 ...)
+- **7plus, 9Now, 10 Play, SBS and ABC streaming channels** - about 150, grouped by network
+- **Plex free channels** - about 280, grouped by genre
+- **Optional packs** - Pluto TV (US), Xumo (US), Tubi (US), Rakuten TV (UK) and Pluto TV (UK),
+  about 980 extra channels, grouped by genre. Off by default
+- **One guide** across all of it, plus favourites, search, recording, pause and rewind of live
   TV, multi-view, parental lock and a sleep timer
 - Channel lists and guide refresh themselves every 12 hours
+
+## Regions and packs
+
+Free-to-air is Australian only, and it matters where you are: the streams are geo-restricted,
+so the Australian lists need an Australian internet connection.
+
+Each state capital has its own free-to-air list because the local stations, channel numbers
+and feeds differ. **Settings -> Channels -> Region** picks it. On first run the app follows
+your TV's time zone (Perth, Sydney, Melbourne, Brisbane, Adelaide, Hobart or Darwin) and falls
+back to Perth. Changing it swaps the free-to-air group; the 7plus/9Now/10 Play/SBS/ABC
+streaming channels and Plex are the same everywhere and stay put.
+
+![Settings -> Channels: region and the optional packs](docs/screenshots/channels.png)
+
+The same screen has the optional packs. They are US and UK free streaming services that happen
+to be open from here, so they are off until you tick them:
+
+| Pack | Channels | What's on it |
+|---|---|---|
+| Pluto TV (US) | ~420 | News, movies, reality, true crime, classic TV |
+| Xumo (US) | ~290 | News, sports, drama, comedy, food, home |
+| Tubi (US) | ~80 | Movies, true crime, reality, comedy |
+| Rakuten TV (UK) | ~110 | UK drama, crime, sport, news, documentaries |
+| Pluto TV (UK) | ~90 | UK crime, sci-fi, reality, classic TV |
+
+Every pack channel is grouped into News, Sports, Movies, Comedy, Drama & Action, Crime &
+Mystery, Sci-Fi & Horror, Reality, Documentaries, Food & Home, Travel & Lifestyle, Kids &
+Family, Music, Classic TV, Gaming or Other Languages.
 
 ## Install
 
@@ -31,33 +65,26 @@ Nothing to configure. The first open takes a few seconds while the lists downloa
 
 ## How the lists work
 
-`mirror/build_mirror.py` runs once a day (`mirror/publish.sh`, from a machine in Perth so
-the stream checks see an Australian connection) and publishes to the `mirror` branch:
+`mirror/build_mirror.py` runs once a day (`mirror/publish.sh`, from a machine in Perth so the
+stream checks see an Australian connection) and publishes to the `mirror` branch:
 
 - `au-<city>.m3u8` + `au-<city>.xml.gz` - one free-to-air list per capital city (Adelaide,
   Brisbane, Canberra, Darwin, Hobart, Melbourne, Perth, Sydney), with the 7/9/10/SBS/ABC
   streaming channels grouped by network and numbered
 - `plex.m3u` + `plex.xml.gz` - Plex's free channels
-- `pluto-us`, `xumo-us`, `tubi-us`, `rakuten-uk`, `pluto-uk` - optional streaming packs,
-  grouped by genre (News, Sports, Movies, Comedy, Drama & Action, Crime & Mystery,
-  Sci-Fi & Horror, Reality, Documentaries, Food & Home, Travel & Lifestyle, Kids & Family,
-  Music, Classic TV, Gaming, Other Languages)
+- `pluto-us`, `xumo-us`, `tubi-us`, `rakuten-uk`, `pluto-uk` - the optional packs
 
-Every stream is opened before it is published: dead ones are dropped, and anything
-rate-limited is retried instead of being written off. Channels already covered by an earlier
-list are dropped by name, so the same channel never appears twice.
+Every stream is opened before it is published: channels that are gone are dropped, and
+rate-limited ones are retried instead of being written off. Channels already covered by an
+earlier list are dropped by name, so the same channel never appears twice.
 
 Built from public community lists: [i.mjh.nz](https://i.mjh.nz) (Australian channels and
 guide) and [s-digweed](https://github.com/s-digweed)'s PlexTV, AltPluto, Xumo, Tubi and
 RakutenTV projects. The streams belong to the broadcasters and those services; this repo only
-points at them.
-
-In the app, Settings -> Channels picks the city and switches the packs on and off.
-`stats.json` on the `mirror` branch shows what the last build kept and what it dropped. The
-workflow in `.github/workflows/mirror.yml` can run the build by hand from GitHub too.
+points at them. `stats.json` on the `mirror` branch shows what the last build kept and what it
+dropped.
 
 ## Features
-
 
 **Live TV**
 - Channel list with groups down the side, a preview window and now/next information
@@ -106,8 +133,10 @@ CH+ / CH- change its channel.
 
 ## Known limits
 
+- Australian free-to-air streams are geo-restricted: outside Australia the free-to-air list
+  will not play
 - Recording captures the stream as it arrives
-- Guide depth depends on the source: the Perth guide runs about two days ahead, Plex's
+- Guide depth depends on the source: the Australian guide runs about two days ahead, Plex's
   further
 - Event channels come and go; the next refresh picks up changes, usually within 12 hours
 

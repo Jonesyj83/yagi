@@ -58,6 +58,8 @@ data class AppSettings(
     val timeshiftBufferMb: Int = TimeshiftStorage.DEFAULT_SIZE_MB,
     /** City whose free-to-air channels are loaded. */
     val region: String = "Perth",
+    /** True once a city has been chosen (or matched to the TV's time zone), not just defaulted. */
+    val regionChosen: Boolean = false,
     /** Streaming packs switched on in Settings. */
     val packs: Set<String> = emptySet(),
 ) {
@@ -96,6 +98,7 @@ class SettingsRepository(context: Context) {
         val timeshift = stringPreferencesKey("timeshift")
         val timeshiftBufferMb = intPreferencesKey("timeshift_buffer_mb")
         val region = stringPreferencesKey("region")
+        val regionChosen = booleanPreferencesKey("region_chosen")
         val packs = stringPreferencesKey("packs")
     }
 
@@ -128,6 +131,7 @@ class SettingsRepository(context: Context) {
             timeshift = p[Keys.timeshift]?.let { runCatching { TimeshiftMode.valueOf(it) }.getOrNull() } ?: d.timeshift,
             timeshiftBufferMb = p[Keys.timeshiftBufferMb]?.takeIf { it in TimeshiftStorage.SIZES_MB } ?: d.timeshiftBufferMb,
             region = p[Keys.region] ?: d.region,
+            regionChosen = p[Keys.regionChosen] ?: d.regionChosen,
             packs = p[Keys.packs]?.split(',')?.filter { it.isNotBlank() }?.toSet() ?: d.packs,
         )
     }
@@ -160,6 +164,7 @@ class SettingsRepository(context: Context) {
         p[Keys.timeshift] = s.timeshift.name
         p[Keys.timeshiftBufferMb] = s.timeshiftBufferMb
         p[Keys.region] = s.region
+        p[Keys.regionChosen] = s.regionChosen
         p[Keys.packs] = s.packs.joinToString(",")
     }
 
@@ -211,6 +216,9 @@ class SettingsRepository(context: Context) {
     suspend fun setResumeLastChannel(v: Boolean) = store.edit { it[Keys.resumeLastChannel] = v }
     suspend fun setTimeshift(v: TimeshiftMode) = store.edit { it[Keys.timeshift] = v.name }
     suspend fun setTimeshiftBufferMb(v: Int) = store.edit { it[Keys.timeshiftBufferMb] = v }
-    suspend fun setRegion(v: String) = store.edit { it[Keys.region] = v }
+    suspend fun setRegion(v: String) = store.edit {
+        it[Keys.region] = v
+        it[Keys.regionChosen] = true
+    }
     suspend fun setPacks(v: Set<String>) = store.edit { it[Keys.packs] = v.joinToString(",") }
 }
