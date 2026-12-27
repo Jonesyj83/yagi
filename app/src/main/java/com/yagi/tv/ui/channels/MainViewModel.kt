@@ -26,7 +26,7 @@ sealed interface GroupSelection {
     data object Recent : GroupSelection
     data object All : GroupSelection
     data class Search(val query: String) : GroupSelection
-    data class Group(val id: Long) : GroupSelection
+    data class Group(val id: Long, val name: String) : GroupSelection
 }
 
 data class GroupRow(val selection: GroupSelection, val name: String, val count: Int?)
@@ -45,7 +45,7 @@ class MainViewModel(private val app: AppContainer) : ViewModel() {
 
     private val searchQuery = MutableStateFlow<String?>(null)
 
-    val groups: StateFlow<List<GroupWithCount>> = app.channels.observeGroups()
+    val groups: StateFlow<List<GroupWithCount>> = app.channels.observeLiveGroupsByName()
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     private val _selection = MutableStateFlow<GroupSelection>(GroupSelection.All)
@@ -60,7 +60,7 @@ class MainViewModel(private val app: AppContainer) : ViewModel() {
         GroupSelection.Recent -> app.channels.observeRecent()
         GroupSelection.All -> app.channels.observeAll()
         is GroupSelection.Search -> app.parental.changes.mapLatest { app.channels.search(sel.query) }.distinctUntilChanged()
-        is GroupSelection.Group -> app.channels.observeGroup(sel.id)
+        is GroupSelection.Group -> app.channels.observeGroupByName(sel.name)
     }
 
     /** Changes whenever a guide import finishes, so the guide reloads its programmes. */
@@ -85,7 +85,7 @@ class MainViewModel(private val app: AppContainer) : ViewModel() {
         add(GroupRow(GroupSelection.Favorites, "", null))
         add(GroupRow(GroupSelection.Recent, "", null))
         add(GroupRow(GroupSelection.All, "", groups.sumOf { it.channelCount }))
-        groups.forEach { add(GroupRow(GroupSelection.Group(it.id), it.name, it.channelCount)) }
+        groups.forEach { add(GroupRow(GroupSelection.Group(it.id, it.name), it.name, it.channelCount)) }
     }
 
     val search: StateFlow<String?> = searchQuery

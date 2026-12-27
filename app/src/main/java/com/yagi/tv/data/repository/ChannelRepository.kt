@@ -26,6 +26,19 @@ class ChannelRepository(
 
     fun observeGroup(groupId: Long): Flow<List<ChannelEntity>> = visible(db.channels().observeByGroup(groupId))
 
+    /** Home screen group list: one row per name, however many playlists carry that group. */
+    fun observeLiveGroupsByName(): Flow<List<GroupWithCount>> =
+        combine(db.groups().observeVisibleByName(ContentKind.LIVE), parental.changes) { groups, _ ->
+            groups.filter { g -> parental.unlocked || !parental.blocked("g:${g.playlistId}:${g.kind}:${g.name}") }
+        }.distinctUntilChanged()
+
+    fun observeGroupByName(name: String): Flow<List<ChannelEntity>> =
+        visible(db.channels().observeByGroupName(name, ContentKind.LIVE))
+
+    /** Hides or shows a group name across every playlist. */
+    suspend fun setGroupHiddenByName(name: String, hidden: Boolean) =
+        db.groups().setHiddenByName(name, ContentKind.LIVE, hidden)
+
     fun observeAll(kind: ContentKind = ContentKind.LIVE): Flow<List<ChannelEntity>> = visible(db.channels().observeAll(kind))
 
     fun observeFavorites(): Flow<List<ChannelEntity>> = visible(db.channels().observeFavorites())

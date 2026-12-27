@@ -101,7 +101,7 @@ class PlaylistRepository(
     /** Hides the non-English groups when the English-only setting is on, and brings them back when it is off. */
     suspend fun applyLanguageFilter(englishOnly: Boolean) {
         db.groups().getAll()
-            .filter { it.name in BuiltinSources.FOREIGN_GROUPS }
+            .filter { BuiltinSources.isForeignGroup(it.name) }
             .forEach { group ->
                 if (group.hidden != englishOnly) db.groups().setHidden(group.id, englishOnly)
             }

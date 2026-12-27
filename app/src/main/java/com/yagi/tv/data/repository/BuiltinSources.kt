@@ -21,8 +21,13 @@ object BuiltinSources {
 
     const val DEFAULT_REGION = "Perth"
 
-    /** Groups the mirror uses for channels that are not in English. */
-    val FOREIGN_GROUPS: Set<String> = setOf("Other Languages")
+    /** Groups the mirror uses for channels that are not in English (plus any old-style name). */
+    private val FOREIGN_GROUPS: Set<String> = setOf("other languages", "en español", "en espanol", "español", "espanol", "latino")
+
+    fun isForeignGroup(name: String): Boolean {
+        val n = name.trim().lowercase()
+        return n in FOREIGN_GROUPS || n.contains("español") || n.contains("espanol") || n.contains("other language")
+    }
 
     data class Pack(val id: String, val name: String)
 

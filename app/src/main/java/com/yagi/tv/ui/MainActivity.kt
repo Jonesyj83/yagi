@@ -139,7 +139,7 @@ class MainActivity : com.yagi.tv.ui.parental.ProtectedActivity(), GuideGridView.
             .setTitle(name)
             .setItems(items) { _, which ->
                 when (which) {
-                    0 -> hideGroup(selection.id)
+                    0 -> hideGroup(selection.name)
                     else -> askChooseGroups()
                 }
             }
@@ -147,10 +147,10 @@ class MainActivity : com.yagi.tv.ui.parental.ProtectedActivity(), GuideGridView.
             .show()
     }
 
-    private fun hideGroup(groupId: Long) {
+    private fun hideGroup(name: String) {
         lifecycleScope.launch {
-            appContainer.database.groups().setHidden(groupId, true)
-            if ((viewModel.selection.value as? GroupSelection.Group)?.id == groupId) {
+            appContainer.channels.setGroupHiddenByName(name, true)
+            if ((viewModel.selection.value as? GroupSelection.Group)?.name == name) {
                 viewModel.select(GroupSelection.All)
             }
         }
@@ -162,23 +162,23 @@ class MainActivity : com.yagi.tv.ui.parental.ProtectedActivity(), GuideGridView.
      */
     private fun askChooseGroups() {
         lifecycleScope.launch {
-            val playlists = appContainer.database.playlists().getAll()
-            val all = playlists.flatMap { appContainer.database.groups().getForPlaylist(it.id) }
-            if (all.isEmpty()) return@launch
-            val names = all.map { it.name }.toTypedArray()
-            val ticked = BooleanArray(all.size) { all[it].hidden }
+            val all = appContainer.database.groups().getAll().filter { it.kind == com.yagi.tv.data.db.ContentKind.LIVE }
+            // One row per group name; a name counts as hidden once any playlist's copy is.
+            val byName = all.groupBy { it.name }
+            if (byName.isEmpty()) return@launch
+            val names = byName.keys.toTypedArray()
+            val ticked = BooleanArray(names.size) { byName[names[it]]?.any { g -> g.hidden } == true }
             AlertDialog.Builder(this@MainActivity)
                 .setTitle(R.string.group_menu_choose)
                 .setMultiChoiceItems(names, ticked) { _, which, checked -> ticked[which] = checked }
                 .setPositiveButton(R.string.ok) { _, _ ->
                     lifecycleScope.launch {
-                        all.forEachIndexed { i, group ->
-                            if (group.hidden != ticked[i]) {
-                                appContainer.database.groups().setHidden(group.id, ticked[i])
-                            }
+                        names.forEachIndexed { i, name ->
+                            if (ticked[i]) appContainer.channels.setGroupHiddenByName(name, true)
+                            else byName[name].orEmpty().forEach { g -> appContainer.database.groups().setHidden(g.id, false) }
                         }
                         val chosen = viewModel.selection.value
-                        if (chosen is GroupSelection.Group && all.firstOrNull { it.id == chosen.id }?.hidden == true) {
+                        if (chosen is GroupSelection.Group && ticked[names.indexOf(chosen.name).coerceAtLeast(0)]) {
                             viewModel.select(GroupSelection.All)
                         }
                     }

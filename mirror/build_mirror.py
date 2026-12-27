@@ -76,17 +76,18 @@ GROUP_RULES = [
     ("Comedy", ("comedy",)),
     ("Crime & Mystery", ("crime", "mystery")),
     ("Sci-Fi & Horror", ("sci-fi", "scifi", "horror", "supernatural")),
-    ("Reality", ("reality", "game show", "games & competition", "competition")),
+    ("Reality", ("reality", "game show", "games & competition", "competition", "games", "daytime")),
     ("Documentaries", ("doc", "factual", "nature", "science", "animal")),
     ("Food & Home", ("food", "cook", "good eats", "home", "design")),
     ("Travel & Lifestyle", ("travel", "lifestyle")),
+    ("Classic TV", ("classic",)),
     ("Kids & Family", ("kid", "family")),
     ("Music", ("music",)),
     ("Classic TV", ("classic",)),
     ("Gaming", ("gaming",)),
     ("Other Languages", ("latino", "espanol", "español", "spanish")),
     ("Drama & Action", ("drama", "action", "western", "tv shows", "entertainment",
-                        "pop culture", "holiday")),
+                        "pop culture", "holiday", "bingeworthy")),
 ]
 
 NAME_RULES = [
@@ -521,7 +522,8 @@ def main() -> int:
             attrs = e["attrs"]
             plex.append({"name": name, "url": e["url"],
                          "id": attrs.get("tvg-id") or attrs.get("channel-id") or "",
-                         "logo": attrs.get("tvg-logo", ""), "group": attrs.get("group-title", "Plex"),
+                         "logo": attrs.get("tvg-logo", ""),
+                         "group": category_for(name, attrs.get("group-title", "")),
                          "extras": e["extras"], "ua": entry_ua(e), "number": None})
         kept, dead = test_channels(plex, threads=args.threads, cache=cache)
         for ch in kept:

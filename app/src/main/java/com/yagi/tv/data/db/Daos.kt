@@ -80,6 +80,29 @@ interface ChannelGroupDao {
 
     @Query("UPDATE channel_groups SET hidden = :hidden WHERE id = :id")
     suspend fun setHidden(id: Long, hidden: Boolean)
+
+    /**
+     * The same list as [observeVisible] but with one row per group name, so the home screen
+     * shows one Sports or Movies however many playlists contribute to it.
+     */
+    @Query(
+        """
+        SELECT MIN(g.id) AS id, MIN(g.playlistId) AS playlistId, g.name AS name, g.kind AS kind,
+               COUNT(c.id) AS channelCount
+        FROM channel_groups g
+        JOIN playlists p ON p.id = g.playlistId AND p.enabled = 1
+        LEFT JOIN channels c ON c.groupId = g.id AND c.hidden = 0
+        WHERE g.hidden = 0 AND g.kind = :kind
+        GROUP BY g.name, g.kind
+        HAVING channelCount > 0
+        ORDER BY MIN(p.sortOrder), MIN(g.sortOrder), g.name
+        """,
+    )
+    fun observeVisibleByName(kind: ContentKind = ContentKind.LIVE): Flow<List<GroupWithCount>>
+
+    /** Hides or shows every playlist's copy of a group name. */
+    @Query("UPDATE channel_groups SET hidden = :hidden WHERE name = :name AND kind = :kind")
+    suspend fun setHiddenByName(name: String, kind: ContentKind, hidden: Boolean)
 }
 
 @Dao
@@ -114,6 +137,17 @@ interface ChannelDao {
 
     @Query("SELECT * FROM channels WHERE groupId = :groupId AND hidden = 0 AND groupId IN (SELECT id FROM channel_groups WHERE hidden = 0) ORDER BY sortOrder, id")
     suspend fun getByGroup(groupId: Long): List<ChannelEntity>
+
+    @Query(
+        """
+        SELECT c.* FROM channels c
+        JOIN channel_groups g ON g.id = c.groupId
+        JOIN playlists p ON p.id = c.playlistId AND p.enabled = 1
+        WHERE g.name = :name AND g.kind = :kind AND c.hidden = 0 AND g.hidden = 0
+        ORDER BY p.sortOrder, p.id, c.sortOrder, c.id
+        """,
+    )
+    fun observeByGroupName(name: String, kind: ContentKind = ContentKind.LIVE): Flow<List<ChannelEntity>>
 
     @Query(
         """
