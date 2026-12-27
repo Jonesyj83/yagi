@@ -20,13 +20,14 @@ have one.
   Hobart, Darwin and Canberra are in Settings. Normal channel numbers are kept (7, 72, 74, 9,
   10, 30 ...)
 - **7plus, 9Now, 10 Play, SBS and ABC streaming channels** - about 150, grouped by network
-- **Plex free channels** - about 280, grouped by genre
+- **Plex free channels** - about 280, sorted into the same categories as the packs
 - **Optional packs** - Pluto TV (US), Xumo (US), Tubi (US), Rakuten TV (UK) and Pluto TV (UK),
   about 980 extra channels, grouped by genre. Off by default
 - **One guide** across all of it, plus favourites, search, recording, pause and rewind of live
   TV, multi-view, parental lock and a sleep timer
-- **English only by default** - the packs carry a Español bucket; Settings -> Channels switches
-  between English only and all languages
+- **English only by default** - hides the non-English channels (the packs' Other Languages
+  bucket and Plex's Spanish channels); Settings -> Channels switches between English only and
+  all languages
 - Channel lists and guide refresh themselves every 12 hours
 
 ## Regions and packs
@@ -53,11 +54,12 @@ to be open from here, so they are off until you tick them:
 | Rakuten TV (UK) | ~110 | UK drama, crime, sport, news, documentaries |
 | Pluto TV (UK) | ~90 | UK crime, sci-fi, reality, classic TV |
 
-Every pack channel is grouped into News, Sports, Motorsport, Movies, Comedy, Drama & Action,
-Crime & Mystery, Sci-Fi & Horror, Reality, Documentaries, Food & Home, Travel & Lifestyle, Kids
-& Family, Music, Classic TV, Gaming or Other Languages. Motorsport collects the racing and car
-channels (NASCAR, FloRacing, Rally TV, RACER, Top Gear) that the sources scatter across Sports
-and entertainment.
+Pack and Plex channels are grouped into the same categories: News, Sports, Motorsport, Movies,
+Comedy, Drama & Action, Crime & Mystery, Sci-Fi & Horror, Reality, Documentaries, Food & Home,
+Travel & Lifestyle, Kids & Family, Music, Classic TV, Gaming or Other Languages. Motorsport
+collects the racing and car channels (NASCAR, FloRacing, Rally TV, RACER, Top Gear) that the
+sources scatter across Sports and entertainment. Groups are merged by name across the lists, so
+Sports is one row no matter how many packs are on.
 
 ## Install
 
@@ -92,6 +94,7 @@ dropped.
 
 **Live TV**
 - Channel list with groups down the side, a preview window and now/next information
+- Groups merged by name across every list, hidden groups stay hidden through refreshes
 - Preview first, OK again for full screen; channel up/down zapping and numeric entry
 - HLS, DASH and MPEG-TS through Media3/ExoPlayer
 - Audio track and subtitle pickers, audio passthrough, pause and rewind with a scrubbable bar
