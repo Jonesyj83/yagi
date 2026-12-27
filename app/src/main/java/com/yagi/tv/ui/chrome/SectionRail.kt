@@ -11,12 +11,10 @@ class SectionRail(val binding: ViewRailBinding, current: Section, onPick: (Secti
 
     val items: Map<Section, View> = linkedMapOf(
         Section.LIVE to binding.railLive,
-        Section.MOVIES to binding.railMovies,
         Section.RECORDINGS to binding.railRecordings,
         Section.REMINDERS to binding.railReminders,
         Section.SEARCH to binding.railSearch,
         Section.MULTIVIEW to binding.railMultiview,
-        Section.PLAYLISTS to binding.railPlaylists,
         Section.SETTINGS to binding.railSettings,
     )
 
@@ -44,7 +42,8 @@ class SectionRail(val binding: ViewRailBinding, current: Section, onPick: (Secti
         return false
     }
 
-    fun focus(section: Section = current): Boolean = items.getValue(section).requestFocus()
+    /** Sections that live only inside Settings (like Playlists) are not on the rail. */
+    fun focus(section: Section = current): Boolean = items[section]?.requestFocus() ?: false
 
     /** Up/Down inside the rail; always handled so focus never leaves it vertically. */
     fun moveVertical(up: Boolean) {

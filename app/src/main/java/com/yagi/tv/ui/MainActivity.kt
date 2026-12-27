@@ -278,7 +278,8 @@ class MainActivity : com.yagi.tv.ui.parental.ProtectedActivity(), GuideGridView.
             }
         }
         lifecycleScope.launch { appContainer.playlists.observePlaylists().collect { playlists ->
-            binding.menuRail.railPlaylists.foreground = if (playlists.any { it.lastError != null }) getDrawable(R.drawable.rail_badge) else null
+            // Lists live under Settings now; the badge sits there when one of them failed to load.
+            binding.menuRail.railSettings.foreground = if (playlists.any { it.lastError != null }) getDrawable(R.drawable.rail_badge) else null
         } }
         lifecycleScope.launch { appContainer.database.recordings().observeAll().collect { recordings ->
             binding.menuRail.railRecordings.foreground = if (recordings.any { it.status == com.yagi.tv.data.db.RecordingStatus.RECORDING }) getDrawable(R.drawable.rail_badge) else null
@@ -734,7 +735,7 @@ class MainActivity : com.yagi.tv.ui.parental.ProtectedActivity(), GuideGridView.
         val from = intent.getStringExtra(EXTRA_RAIL_SECTION)?.let { name -> Section.entries.firstOrNull { it.name == name } }
         when {
             intent.getBooleanExtra(EXTRA_OPEN_SEARCH, false) -> { rail.focus(Section.SEARCH); showSearch() }
-            from != null -> rail.focus(from)
+            from != null -> if (!rail.focus(from)) rail.focus(Section.LIVE)
             intent.getBooleanExtra("focus_rail", false) -> rail.focus(Section.LIVE)
         }
         intent.removeExtra(EXTRA_RAIL_SECTION)

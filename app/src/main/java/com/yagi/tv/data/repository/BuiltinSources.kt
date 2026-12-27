@@ -21,6 +21,9 @@ object BuiltinSources {
 
     const val DEFAULT_REGION = "Perth"
 
+    /** Groups the mirror uses for channels that are not in English. */
+    val FOREIGN_GROUPS: Set<String> = setOf("Other Languages")
+
     data class Pack(val id: String, val name: String)
 
     /** Optional streaming packs, in the order Settings lists them. */

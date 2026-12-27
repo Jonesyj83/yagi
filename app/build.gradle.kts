@@ -15,8 +15,8 @@ android {
         applicationId = "com.yagi.tv"
         minSdk = 23
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.2.1"
+        versionCode = 7
+        versionName = "1.3.0"
     }
 
     signingConfigs {

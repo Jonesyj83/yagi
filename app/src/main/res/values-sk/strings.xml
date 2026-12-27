@@ -635,4 +635,6 @@
     <string name="setting_pack_tubi_us">Tubi (US)</string>
     <string name="setting_pack_rakuten_uk">Rakuten TV (UK)</string>
     <string name="setting_pack_pluto_uk">Pluto TV (UK)</string>
+    <string name="setting_english_only">English only</string>
+    <string name="setting_english_only_desc">Hide the non-English channels (the Español and other language groups in the packs).</string>
 </resources>

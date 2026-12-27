@@ -25,6 +25,8 @@ have one.
   about 980 extra channels, grouped by genre. Off by default
 - **One guide** across all of it, plus favourites, search, recording, pause and rewind of live
   TV, multi-view, parental lock and a sleep timer
+- **English only by default** - the packs carry a Español bucket; Settings -> Channels switches
+  between English only and all languages
 - Channel lists and guide refresh themselves every 12 hours
 
 ## Regions and packs
@@ -51,9 +53,11 @@ to be open from here, so they are off until you tick them:
 | Rakuten TV (UK) | ~110 | UK drama, crime, sport, news, documentaries |
 | Pluto TV (UK) | ~90 | UK crime, sci-fi, reality, classic TV |
 
-Every pack channel is grouped into News, Sports, Movies, Comedy, Drama & Action, Crime &
-Mystery, Sci-Fi & Horror, Reality, Documentaries, Food & Home, Travel & Lifestyle, Kids &
-Family, Music, Classic TV, Gaming or Other Languages.
+Every pack channel is grouped into News, Sports, Motorsport, Movies, Comedy, Drama & Action,
+Crime & Mystery, Sci-Fi & Horror, Reality, Documentaries, Food & Home, Travel & Lifestyle, Kids
+& Family, Music, Classic TV, Gaming or Other Languages. Motorsport collects the racing and car
+channels (NASCAR, FloRacing, Rally TV, RACER, Top Gear) that the sources scatter across Sports
+and entertainment.
 
 ## Install
 

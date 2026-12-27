@@ -98,6 +98,15 @@ class PlaylistRepository(
 
     private val refreshLocks = KeyedLock<Long>()
 
+    /** Hides the non-English groups when the English-only setting is on, and brings them back when it is off. */
+    suspend fun applyLanguageFilter(englishOnly: Boolean) {
+        db.groups().getAll()
+            .filter { it.name in BuiltinSources.FOREIGN_GROUPS }
+            .forEach { group ->
+                if (group.hidden != englishOnly) db.groups().setHidden(group.id, englishOnly)
+            }
+    }
+
     /** Makes the built-in lists re-import on the next start: an app update changed how they are grouped. */
     suspend fun markBuiltinStale() {
         db.playlists().getAll()

@@ -62,6 +62,8 @@ data class AppSettings(
     val regionChosen: Boolean = false,
     /** Streaming packs switched on in Settings. */
     val packs: Set<String> = emptySet(),
+    /** Hide the non-English channels (the packs' Other Languages group). */
+    val englishOnly: Boolean = true,
 ) {
     val playerConfig get() = PlayerConfig(buffer, softwareDecoders, tunneling, audioPassthrough = audioPassthrough, preferSoftwareAudioDecoders = softwareAudioDecoders)
 }
@@ -100,6 +102,7 @@ class SettingsRepository(context: Context) {
         val region = stringPreferencesKey("region")
         val regionChosen = booleanPreferencesKey("region_chosen")
         val packs = stringPreferencesKey("packs")
+        val englishOnly = booleanPreferencesKey("english_only")
     }
 
     val settings: Flow<AppSettings> = store.data.map { p ->
@@ -133,6 +136,7 @@ class SettingsRepository(context: Context) {
             region = p[Keys.region] ?: d.region,
             regionChosen = p[Keys.regionChosen] ?: d.regionChosen,
             packs = p[Keys.packs]?.split(',')?.filter { it.isNotBlank() }?.toSet() ?: d.packs,
+            englishOnly = p[Keys.englishOnly] ?: d.englishOnly,
         )
     }
 
@@ -166,6 +170,7 @@ class SettingsRepository(context: Context) {
         p[Keys.region] = s.region
         p[Keys.regionChosen] = s.regionChosen
         p[Keys.packs] = s.packs.joinToString(",")
+        p[Keys.englishOnly] = s.englishOnly
     }
 
     suspend fun setShowClock(v: Boolean) = store.edit { it[Keys.showClock] = v }
@@ -221,4 +226,5 @@ class SettingsRepository(context: Context) {
         it[Keys.regionChosen] = true
     }
     suspend fun setPacks(v: Set<String>) = store.edit { it[Keys.packs] = v.joinToString(",") }
+    suspend fun setEnglishOnly(v: Boolean) = store.edit { it[Keys.englishOnly] = v }
 }

@@ -379,6 +379,13 @@ class SettingsActivity : SectionActivity() {
                 .setNegativeButton(R.string.cancel, null)
                 .show()
         }
+        rows += Row(R.string.setting_english_only, getString(if (s.englishOnly) R.string.on else R.string.off)) {
+            val next = !s.englishOnly
+            lifecycleScope.launch {
+                repo.setEnglishOnly(next)
+                container.playlists.applyLanguageFilter(next)
+            }
+        }
         for (pack in com.yagi.tv.data.repository.BuiltinSources.PACKS) {
             val title = titles[pack.id] ?: continue
             val on = pack.id in s.packs

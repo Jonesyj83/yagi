@@ -48,6 +48,7 @@ class YagiApp : Application() {
             container.playlists.getPlaylists()
                 .filter { it.lastUpdated == 0L }
                 .forEach { container.playlists.refresh(it.id) }
+            container.playlists.applyLanguageFilter(current.englishOnly)
             container.backgroundRefresh.refreshStale()
         }
         container.appScope.launch {

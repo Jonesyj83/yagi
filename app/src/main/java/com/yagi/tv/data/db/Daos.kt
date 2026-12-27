@@ -58,6 +58,9 @@ interface ChannelGroupDao {
     @Query("DELETE FROM channel_groups WHERE playlistId = :playlistId")
     suspend fun deleteForPlaylist(playlistId: Long)
 
+    @Query("SELECT * FROM channel_groups")
+    suspend fun getAll(): List<ChannelGroupEntity>
+
     @Query(
         """
         SELECT g.id, g.playlistId, g.name, g.kind, COUNT(c.id) AS channelCount

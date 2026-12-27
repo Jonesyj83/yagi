@@ -528,7 +528,7 @@
     <string name="rail_search">Search</string>
     <string name="rail_multiview">Multi</string>
     <string name="rail_playlists">Lists</string>
-    <string name="rail_settings">Setup</string>
+    <string name="rail_settings">Settings</string>
     <string name="rail_desc_live_tv">Live TV</string>
     <string name="rail_desc_movies_and_series">Movies and Series</string>
     <string name="guide_never_updated">Never updated</string>
@@ -597,4 +597,6 @@
     <string name="rec_archive_expired">This programme is older than the channel\'s %1$d-day archive</string>
     <string name="group_recent_clear">Clear recently watched</string>
     <string name="group_menu_choose">Choose groups to hide</string>
+    <string name="setting_english_only">English only</string>
+    <string name="setting_english_only_desc">Hide the non-English channels (the Español and other language groups in the packs).</string>
 </resources>

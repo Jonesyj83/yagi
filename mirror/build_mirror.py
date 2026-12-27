@@ -64,12 +64,13 @@ AU_BLOCK = {"7plus": 700, "9Now": 800, "10 Play": 900, "SBS": 1000, "ABC": 1100,
 AU_GROUP_ORDER = ["7plus", "9Now", "10 Play", "SBS", "ABC", "Sky Racing", "World"]
 
 # Categories shared by every pack, in the order the app lists them.
-CATEGORIES = ["News", "Sports", "Movies", "Comedy", "Drama & Action", "Crime & Mystery",
+CATEGORIES = ["News", "Sports", "Motorsport", "Movies", "Comedy", "Drama & Action", "Crime & Mystery",
               "Sci-Fi & Horror", "Reality", "Documentaries", "Food & Home", "Travel & Lifestyle",
               "Kids & Family", "Music", "Classic TV", "Gaming", "Other Languages", "Other"]
 
 GROUP_RULES = [
     ("News", ("news",)),
+    ("Motorsport", ("motorsport", "motor", "racing", "rally", "nascar")),
     ("Sports", ("sport",)),
     ("Movies", ("movie",)),
     ("Comedy", ("comedy",)),
@@ -100,6 +101,12 @@ NAME_RULES = [
                        "boruto", "naruto", "inuyasha", "one piece", "sailor moon", "yu-gi-oh",
                        "garfield", "strawberry shortcake", "icarly", "mister rogers", "gadget",
                        "degrassi", "crunchyroll", "cardcaptor", "astro boy", "animation")),
+    ("Motorsport", ("motorsport", "nascar", "floracing", "racing", "racer", "rally", "monster jam",
+                    "speedway", "sprint car", "drag racing", "dragstrip", "formula", "motogp",
+                    "grand prix", "top gear", "fifth gear", "counting cars", "car chase",
+                    "pluto tv cars", "wedotv cars", "car auction", "motoring", "automotive",
+                    "world of outlaws", "indycar",
+                    "pikes peak", "truck racing", "kart racing")),
     ("Sports", ("sport", "nfl", "nba", "mlb", "nhl", "soccer", "football", "golf", "tennis",
                 "wrestl", "wwe", "nxt", "mma", "ufc", "boxing", "pga", "motor", "racing", "rally",
                 "cricket", "baseball", "hockey", "basketball", "olympic", "espn", "darts",
@@ -286,6 +293,9 @@ def name_category(name: str) -> str:
 
 
 def category_for(name: str, group: str) -> str:
+    # A motorsport channel stays motorsport even when its source files it under Sports.
+    if name_category(name) == "Motorsport":
+        return "Motorsport"
     return group_category(group) or name_category(name)
 
 

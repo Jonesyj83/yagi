@@ -56,6 +56,8 @@ class BackgroundRefresh(
                 _status.value = RefreshStatus.Guide
                 staleGuides.forEach { epg.refresh(it) }
             }
+            // New groups arrive unhidden; keep the language choice applied.
+            playlists.applyLanguageFilter(settings.get().englishOnly)
         } finally {
             _status.value = RefreshStatus.Idle
             lock.unlock()
