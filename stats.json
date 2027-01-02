@@ -1,0 +1,248 @@
+{
+ "built": "2027-01-02T13:20:05Z",
+ "cities": {
+  "Adelaide": {
+   "channels": 168,
+   "dropped_dead": []
+  },
+  "Brisbane": {
+   "channels": 177,
+   "dropped_dead": []
+  },
+  "Canberra": {
+   "channels": 167,
+   "dropped_dead": []
+  },
+  "Darwin": {
+   "channels": 169,
+   "dropped_dead": []
+  },
+  "Hobart": {
+   "channels": 167,
+   "dropped_dead": []
+  },
+  "Melbourne": {
+   "channels": 168,
+   "dropped_dead": []
+  },
+  "Perth": {
+   "channels": 167,
+   "dropped_dead": []
+  },
+  "Sydney": {
+   "channels": 170,
+   "dropped_dead": []
+  }
+ },
+ "plex": {
+  "channels": 218,
+  "dropped_duplicates": [
+   "Antiques Road Trip",
+   "Bloomberg TV",
+   "Bondi Vet",
+   "COPS",
+   "Cricket Gold",
+   "Euronews",
+   "FIFA+",
+   "FRANCE 24",
+   "Hardcore Pawn",
+   "Heartland",
+   "Highway Thru Hell",
+   "History & Warfare",
+   "MOVIESPHERE",
+   "Mythbusters",
+   "Real Emergency",
+   "Rookie Blue",
+   "The World Poker Tour"
+  ],
+  "dropped_dead": [
+   "After the First 48",
+   "American Crime Channel",
+   "Andromeda",
+   "Arthur",
+   "Ax Men",
+   "Bloomberg Originals",
+   "Bon Voyage",
+   "Breaking Sports News",
+   "Bring It!",
+   "Carwow",
+   "COPS Reloaded",
+   "Counting Cars+",
+   "Crime 360",
+   "Deal Or No Deal",
+   "Dog The Bounty Hunter",
+   "Duck Dynasty",
+   "Eddie's Wonderland",
+   "Euronews Deutsch",
+   "Euronews Espa\u00f1ol",
+   "Euronews Fran\u00e7ais",
+   "Euronews Italiano",
+   "Euronews Portuguese",
+   "Evolution Earth",
+   "FailArmy",
+   "Forensic Files",
+   "Forged in Fire",
+   "Ghost",
+   "Gone Fishing",
+   "I Survived\u2026",
+   "Ice Road Truckers",
+   "Intervention",
+   "JAIL",
+   "Life+Style",
+   "Little Women: LA",
+   "Live PD Presents",
+   "MagellanTV Wildest",
+   "Mega Machines",
+   "Modern Marvels",
+   "Mountain Men",
+   "Mutant X",
+   "NEWSMAX",
+   "NFL Channel",
+   "PBS History",
+   "PBS Science",
+   "Powder TV",
+   "Q With Tom Power",
+   "RACER International",
+   "Relic Hunter",
+   "Revry",
+   "SKWAD",
+   "Stars Central",
+   "Swamp People",
+   "Tiny House Nation",
+   "Watch it Kid",
+   "Wedotv Cars",
+   "Western Bound",
+   "Wrestling Legends TV",
+   "XFC TV",
+   "Xtreme Caution"
+  ]
+ },
+ "packs": {
+  "pluto-us": {
+   "name": "Pluto TV (US)",
+   "channels": 423,
+   "groups": {
+    "News": 35,
+    "Sports": 18,
+    "Motorsport": 3,
+    "Movies": 16,
+    "Comedy": 22,
+    "Drama & Action": 20,
+    "Crime & Mystery": 39,
+    "Sci-Fi & Horror": 21,
+    "Reality": 42,
+    "Documentaries": 22,
+    "Food & Home": 22,
+    "Travel & Lifestyle": 2,
+    "Kids & Family": 33,
+    "Music": 22,
+    "Classic TV": 34,
+    "Other Languages": 37,
+    "Other": 35
+   },
+   "dropped_duplicates": 35,
+   "dropped_dead": []
+  },
+  "xumo-us": {
+   "name": "Xumo (US)",
+   "channels": 286,
+   "groups": {
+    "News": 45,
+    "Sports": 19,
+    "Motorsport": 4,
+    "Movies": 17,
+    "Comedy": 16,
+    "Drama & Action": 43,
+    "Crime & Mystery": 8,
+    "Sci-Fi & Horror": 15,
+    "Reality": 21,
+    "Documentaries": 14,
+    "Food & Home": 16,
+    "Travel & Lifestyle": 8,
+    "Kids & Family": 23,
+    "Music": 10,
+    "Classic TV": 6,
+    "Other Languages": 20,
+    "Other": 1
+   },
+   "dropped_duplicates": 177,
+   "dropped_dead": []
+  },
+  "tubi-us": {
+   "name": "Tubi (US)",
+   "channels": 84,
+   "groups": {
+    "News": 18,
+    "Sports": 9,
+    "Motorsport": 1,
+    "Movies": 2,
+    "Comedy": 2,
+    "Drama & Action": 10,
+    "Crime & Mystery": 8,
+    "Sci-Fi & Horror": 4,
+    "Reality": 13,
+    "Documentaries": 3,
+    "Food & Home": 1,
+    "Travel & Lifestyle": 4,
+    "Classic TV": 3,
+    "Other Languages": 5,
+    "Other": 1
+   },
+   "dropped_duplicates": 108,
+   "dropped_dead": []
+  },
+  "rakuten-uk": {
+   "name": "Rakuten TV (UK)",
+   "channels": 115,
+   "groups": {
+    "News": 9,
+    "Sports": 11,
+    "Motorsport": 1,
+    "Movies": 13,
+    "Drama & Action": 22,
+    "Crime & Mystery": 18,
+    "Reality": 11,
+    "Documentaries": 8,
+    "Food & Home": 2,
+    "Travel & Lifestyle": 8,
+    "Kids & Family": 4,
+    "Music": 8
+   },
+   "dropped_duplicates": 72,
+   "dropped_dead": []
+  },
+  "pluto-uk": {
+   "name": "Pluto TV (UK)",
+   "channels": 88,
+   "groups": {
+    "News": 1,
+    "Sports": 4,
+    "Movies": 4,
+    "Comedy": 3,
+    "Drama & Action": 6,
+    "Crime & Mystery": 12,
+    "Sci-Fi & Horror": 10,
+    "Reality": 8,
+    "Documentaries": 3,
+    "Food & Home": 1,
+    "Kids & Family": 4,
+    "Classic TV": 9,
+    "Other Languages": 1,
+    "Other": 22
+   },
+   "dropped_duplicates": 94,
+   "dropped_dead": []
+  }
+ },
+ "sources": {
+  "australia": "https://i.mjh.nz/au",
+  "plex": "https://raw.githubusercontent.com/s-digweed/PlexTV/main/playlists/plex_au.m3u",
+  "packs": {
+   "pluto-us": "https://raw.githubusercontent.com/s-digweed/AltPluto/main/output/pluto_us.m3u",
+   "xumo-us": "https://raw.githubusercontent.com/s-digweed/Xumo/main/xumo_us.m3u",
+   "tubi-us": "https://raw.githubusercontent.com/s-digweed/Tubi/main/tubi_playlist.m3u",
+   "rakuten-uk": "https://raw.githubusercontent.com/s-digweed/RakutenTV/main/Rakuten_UK.m3u",
+   "pluto-uk": "https://raw.githubusercontent.com/s-digweed/AltPluto/main/output/pluto_uk.m3u"
+  }
+ }
+}
